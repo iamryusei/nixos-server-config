@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "davidanson.vscode-markdownlint",
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "github.vscode-github-actions",
+    "jnoortheen.nix-ide",
+    "mhutchie.git-graph",
+    "ms-vscode-remote.remote-containers",
+    "vivaxy.vscode-conventional-commits",
+    "yzhang.markdown-all-in-one"
+  ]
+}

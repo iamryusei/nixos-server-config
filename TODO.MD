@@ -1,0 +1,10 @@
+- [ ] fare script univoco di installazione con un singolo comando quindi niente più setup.md (sarà nella docs dello script stesso)
+- [ ] Migliorare readme di installazione con git
+- [ ] aggiungere sezione su manutenzione tramite git + comandi utili
+- [ ] aggiungere home-manager
+- [ ] aggiungere gestione dei secret
+- [ ] capire come gestire la cartella home
+- [ ] ssh login tramite ssh key
+- [ ] docker apps /home/docker/<category>/ and /home/docker and how to download them
+- [ ] nixos-facter to handle hardware configuration.
+- [ ] CI/CD

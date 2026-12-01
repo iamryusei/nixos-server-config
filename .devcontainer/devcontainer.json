@@ -1,0 +1,39 @@
+// Development container with Nix, nixfmt, nixd, deadnix and statix, which do not run natively on Windows.
+{
+  "name": "nixos-server-config",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "features": {
+    "ghcr.io/devcontainers/features/nix:1": {
+      "extraNixConfig": "experimental-features = nix-command flakes"
+    }
+  },
+  // Runs before VS Code connects, so nixd exists when the Nix IDE extension starts
+  // (in postCreateCommand it raced the extension and failed with "nixd not found").
+  "onCreateCommand": {
+    // Same nixpkgs branch as nixos/flake.nix.
+    "nix-tools": "nix profile install github:NixOS/nixpkgs/nixos-24.11#nixfmt-rfc-style github:NixOS/nixpkgs/nixos-24.11#nixd github:NixOS/nixpkgs/nixos-24.11#deadnix github:NixOS/nixpkgs/nixos-24.11#statix"
+  },
+  "postCreateCommand": {
+    // The repository is mounted from the host, so Git would otherwise refuse it as owned by another user.
+    "git-safe-directory": "git config --global --add safe.directory ${containerWorkspaceFolder}"
+  },
+  "remoteEnv": {
+    // Packages installed with "nix profile" are linked in the user profile.
+    "PATH": "${containerEnv:PATH}:/home/vscode/.nix-profile/bin"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "davidanson.vscode-markdownlint",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode",
+        "github.vscode-github-actions",
+        "jnoortheen.nix-ide",
+        "mhutchie.git-graph",
+        "vivaxy.vscode-conventional-commits",
+        "yzhang.markdown-all-in-one"
+      ]
+      // Editor settings live in .vscode/settings.json.
+    }
+  }
+}
