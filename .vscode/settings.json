@@ -1,0 +1,67 @@
+{
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.prettier": "explicit"
+    }
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.prettier": "explicit"
+    }
+  },
+  "[json5]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.prettier": "explicit"
+    }
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
+    }
+  },
+  "[nix]": {
+    "editor.defaultFormatter": "jnoortheen.nix-ide",
+    "editor.formatOnSave": true
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.prettier": "explicit"
+    }
+  },
+  /* Configuration for Visual Studio Code editor. */
+  "editor.rulers": [120],
+  /* Configuration for "yzhang.markdown-all-in-one" extension. */
+  "markdown.extension.toc.updateOnSave": true,
+  "markdown.extension.toc.slugifyMode": "github",
+  "markdown.extension.toc.levels": "2..6",
+  /* Configuration for "jnoortheen.nix-ide" extension. */
+  "nix.enableLanguageServer": true,
+  "nix.serverPath": "nixd",
+  // nixd answers "Go to Definition" on symbols it cannot resolve (strings, option names, ...) with an error instead
+  // of an empty result; hide those popups.
+  "nix.hiddenLanguageServerErrors": ["textDocument/definition"],
+  "nix.serverSettings": {
+    "nixd": {
+      "formatting": {
+        // Formatting also removes unused code with deadnix, which only edits files, so it works on a temporary copy.
+        // This runs on the editor buffer before saving; editing the file after saving caused "content is newer" errors.
+        // Keep --width in sync with max_line_length in .editorconfig.
+        "command": [
+          "sh",
+          "-c",
+          "t=$(mktemp --suffix=.nix) && cat > \"$t\" && deadnix --edit --quiet \"$t\" && nixfmt --width=120 < \"$t\"; s=$?; rm -f \"$t\"; exit $s"
+        ]
+      }
+    }
+  }
+}
